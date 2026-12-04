@@ -46,12 +46,96 @@ function positionOf(planet) {
   }
 }
 
+function toUpperString(string) {
+  let map = {
+    a: "A",
+    b: "B",
+    c: "C",
+    d: "D",
+    e: "E",
+    f: "F",
+    g: "G",
+    h: "H",
+    i: "I",
+    j: "J",
+    k: "K",
+    l: "L",
+    m: "M",
+    n: "N",
+    o: "O",
+    p: "P",
+    q: "Q",
+    r: "R",
+    s: "S",
+    t: "T",
+    u: "U",
+    v: "V",
+    w: "W",
+    x: "X",
+    y: "Y",
+    z: "Z",
+  };
+
+  let output = "";
+  for (let i = 0; i < string.length; i++) {
+    output = output + (map[string[i]] || string[i]);
+  }
+
+  return output;
+}
+
+function remainingLetters(string) {
+  let remainingLetters = "";
+
+  for (let i = 1; i < string.length; i++) {
+    remainingLetters += string[i];
+  }
+  return remainingLetters;
+}
+
+function toLowerString(string) {
+  let map = {
+    A: "a",
+    B: "b",
+    B: "c",
+    D: "d",
+    E: "e",
+    F: "f",
+    G: "g",
+    H: "h",
+    I: "i",
+    J: "j",
+    K: "k",
+    L: "l",
+    M: "m",
+    N: "n",
+    O: "o",
+    P: "p",
+    Q: "q",
+    R: "r",
+    S: "s",
+    T: "t",
+    U: "u",
+    V: "v",
+    W: "w",
+    X: "x",
+    Y: "y",
+    Z: "z",
+  };
+
+  let output = "";
+  for (let i = 0; i < string.length; i++) {    
+    output = output + (map[string[i]] || string[i])
+  }
+  return output;
+}
+
 function planetNaming(planet) {
-  return planet.charAt(0).toUpperCase() + planet.slice(1);
+  return toUpperString(planet[0]) + remainingLetters(planet);
 }
 
 function show(planet) {
-  planet = planet.toLowerCase();
+  planet = toLowerString(planet);
   if (planet === "mercury") {
     console.log(
       `Posisi planet ${planetNaming(planet)} berada di posisi pertama dalam tata surya`,
@@ -65,5 +149,4 @@ function show(planet) {
   }
 }
 
-show("VENUS");
-
+show("venuS");
